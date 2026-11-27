@@ -1,0 +1,125 @@
+{
+    "action":  "open a ticket. In working hours, check which feature moved, since when, and whether anything upstream changed. All features at once usually means a broken pipeline. Do not retrain automatically.",
+    "computed_at":  1795679978,
+    "current":  {
+                    "age_seconds":  null,
+                    "rows":  50,
+                    "window_rows":  2000
+                },
+    "degradation":  null,
+    "drifted_count":  5,
+    "drifted_gated_count":  1,
+    "evidently_share":  0.0,
+    "evidently_share_count":  0.0,
+    "evidently_share_threshold":  0.5,
+    "features":  [
+                     {
+                         "column":  "glucose",
+                         "drifted":  true,
+                         "gated":  true,
+                         "method":  "psi",
+                         "method_used":  "psi",
+                         "smaller_is_drift":  false,
+                         "threshold":  0.2,
+                         "value":  0.43620936113656683
+                     },
+                     {
+                         "column":  "insulin",
+                         "drifted":  true,
+                         "gated":  false,
+                         "method":  "psi",
+                         "method_used":  "psi",
+                         "smaller_is_drift":  false,
+                         "threshold":  0.2,
+                         "value":  0.6605717153768311
+                     },
+                     {
+                         "column":  "pregnancies",
+                         "drifted":  true,
+                         "gated":  false,
+                         "method":  "psi",
+                         "method_used":  "psi",
+                         "smaller_is_drift":  false,
+                         "threshold":  0.2,
+                         "value":  0.790019323063514
+                     },
+                     {
+                         "column":  "blood_pressure",
+                         "drifted":  false,
+                         "gated":  false,
+                         "method":  "psi",
+                         "method_used":  "psi",
+                         "smaller_is_drift":  false,
+                         "threshold":  0.2,
+                         "value":  0.16628596565557507
+                     },
+                     {
+                         "column":  "skin_thickness",
+                         "drifted":  false,
+                         "gated":  false,
+                         "method":  "psi",
+                         "method_used":  "psi",
+                         "smaller_is_drift":  false,
+                         "threshold":  0.2,
+                         "value":  0.18490352719052192
+                     },
+                     {
+                         "column":  "bmi",
+                         "drifted":  false,
+                         "gated":  false,
+                         "method":  "psi",
+                         "method_used":  "psi",
+                         "smaller_is_drift":  false,
+                         "threshold":  0.2,
+                         "value":  0.08329590907296769
+                     },
+                     {
+                         "column":  "diabetes_pedigree",
+                         "drifted":  true,
+                         "gated":  false,
+                         "method":  "psi",
+                         "method_used":  "psi",
+                         "smaller_is_drift":  false,
+                         "threshold":  0.2,
+                         "value":  0.30789880639370315
+                     },
+                     {
+                         "column":  "age",
+                         "drifted":  true,
+                         "gated":  false,
+                         "method":  "psi",
+                         "method_used":  "psi",
+                         "smaller_is_drift":  false,
+                         "threshold":  0.2,
+                         "value":  0.22406940997948066
+                     }
+                 ],
+    "features_total":  8,
+    "min_samples":  30,
+    "model":  {
+                  "gate_verdict":  "GO",
+                  "model_family":  null,
+                  "run_id":  "2e886f75a3604b41b2f9001d91bf96a6"
+              },
+    "n_current":  50,
+    "n_reference":  288,
+    "proxy":  {
+                  "max_absolute_deviation":  0.1,
+                  "reference_positive_rate":  0.2674,
+                  "window":  "6h"
+              },
+    "reasons":  [
+                    "glucose: psi=0.4362 \u003e 0.2 (gated)"
+                ],
+    "reference":  {
+                      "dataset_md5":  "a8fd7b4f0d6d1bc4e378a8f76c5fff0c",
+                      "description":  "the 75% training split of measurements.csv v2",
+                      "path":  "data\\processed\\train.csv",
+                      "rows":  288
+                  },
+    "schema":  "drift-report/1",
+    "service":  "diabetes-api",
+    "severity":  "ticket",
+    "verdict":  "DRIFT",
+    "window_age_seconds":  null
+}

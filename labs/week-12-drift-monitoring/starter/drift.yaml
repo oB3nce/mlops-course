@@ -12,20 +12,19 @@ reference:
     the 75% training split of measurements.csv v2
 
 current:
-  # Exercise 3: below this many rows the verdict is INSUFFICIENT. 30 is just a
-  # textbook rule of thumb; replace it with a value your calibration supports.
-  min_samples: 30
+  # 300-row windows were separable in calibration; require more than that to decide.
+  min_samples: 400
   # How many recent rows from the prediction log to compare.
   window_rows: 2000
 
 # One entry per model feature. A gated feature can trigger a DRIFT verdict;
 # the others are reported for context only.
-# Exercise 3: 0.20 is a placeholder; replace the gated threshold with a measured
-# value from your calibration, and decide which features to gate.
+# Calibration: the reference maximum was 0.2329; the 720-row drifted window scored
+# 0.2358. This threshold separates those measured windows.
 features:
   - column: glucose
     method: psi
-    threshold: 0.20
+    threshold: 0.234
     gated: true
   - column: insulin
     method: psi
@@ -57,11 +56,10 @@ features:
     gated: false
 
 # Whether performance fell on labelled windows (`make drift-impact`).
-# Exercise 4: f1 with a 0.01 noise band matches Week 6's release gate.
-# Replace both with values supported by your measurements.
+# ROC-AUC separates the cohorts: it drops 0.0711 on drifted data, while F1 rises.
 degradation:
-  primary_metric: f1
-  min_drop: 0.01
+  primary_metric: roc_auc
+  min_drop: 0.03
   also_report: [f1, accuracy, precision, recall, selection_rate]
 
 # The share of predicted positives, which needs no labels and no prediction log.
